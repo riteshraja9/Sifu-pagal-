@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For You ❤️</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#080711;color:#fff;font-family:Georgia,'Noto Serif',serif}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 35%,#321020 0,#100b1c 48%,#030309 100%)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px 42px;text-align:center}
+.intro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;animation:fadeIn 1s ease}
+.flower{position:relative;width:190px;height:230px;perspective:700px;filter:drop-shadow(0 0 22px #ff174b88);animation:rise 2.8s ease both}
+.bloom{position:absolute;left:50%;top:85px;width:120px;height:120px;transform:translateX(-50%);transform-style:preserve-3d;animation:open 3s cubic-bezier(.2,.8,.2,1) both}
+.petal{position:absolute;left:50%;top:50%;width:48px;height:78px;border-radius:55% 55% 48% 48%;transform-origin:50% 90%;background:linear-gradient(135deg,#ff9aa9 0%,#f51b4b 36%,#8d001e 100%);box-shadow:inset -5px -8px 13px #4b001a88,0 0 12px #ff315b66}
+.petal:nth-child(1){transform:translate(-50%,-90%) rotate(0deg)}
+.petal:nth-child(2){transform:translate(-50%,-90%) rotate(45deg)}
+.petal:nth-child(3){transform:translate(-50%,-90%) rotate(90deg)}
+.petal:nth-child(4){transform:translate(-50%,-90%) rotate(135deg)}
+.petal:nth-child(5){transform:translate(-50%,-90%) rotate(180deg)}
+.petal:nth-child(6){transform:translate(-50%,-90%) rotate(225deg)}
+.petal:nth-child(7){transform:translate(-50%,-90%) rotate(270deg)}
+.petal:nth-child(8){transform:translate(-50%,-90%) rotate(315deg)}
+.core{position:absolute;left:50%;top:50%;width:47px;height:47px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#ffb3bf,#f51b4b 42%,#690018 80%);box-shadow:0 0 20px #ff315b}
+.stem{position:absolute;left:94px;top:177px;width:5px;height:65px;background:linear-gradient(90deg,#145b27,#63db68,#0d431d);border-radius:5px;transform:rotate(3deg)}
+.leaf{position:absolute;top:195px;width:55px;height:25px;background:linear-gradient(135deg,#9cff75,#087d38 70%);border-radius:100% 0 100% 0}
+.leaf.l{left:43px;transform:rotate(18deg)}.leaf.r{right:38px;transform:scaleX(-1) rotate(18deg)}
+.introline{font-size:clamp(24px,6vw,38px);color:#ffd8e1;text-shadow:0 0 16px #ff4772;animation:pulse 2s infinite}
+.sub{color:#e9c5d2;font:14px Arial;letter-spacing:2px}
+#content{display:none;max-width:650px;width:100%;animation:fadeIn 1.2s ease}
+h1{font-size:clamp(35px,9vw,62px);line-height:1.1;margin:12px 0 24px;color:#ffb8c8;text-shadow:0 0 16px #ff174b,0 0 35px #a50038}
+.message{white-space:pre-line;text-align:left;background:#ffffff0d;border:1px solid #ff8aa633;border-radius:20px;padding:22px 20px;line-height:1.85;font-size:clamp(16px,4vw,19px);color:#fff0f4;box-shadow:0 12px 50px #0008;backdrop-filter:blur(8px)}
+.message strong{color:#ffb5c8}
+button{margin:20px 7px 0;border:1px solid #ff8ba8;background:#7d1236;color:white;padding:12px 18px;border-radius:30px;font-size:15px;box-shadow:0 0 18px #ff245755}
+#start{font-size:16px;background:linear-gradient(135deg,#a40e3e,#ed3768);padding:13px 24px}
+@keyframes rise{from{transform:translateY(90px) scale(.45);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+@keyframes open{0%{transform:translateX(-50%) scale(.12) rotate(-90deg)}65%{transform:translateX(-50%) scale(1.12) rotate(10deg)}100%{transform:translateX(-50%) scale(1) rotate(0)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{text-shadow:0 0 25px #ff4772,0 0 40px #ff174b}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main>
+  <section class="intro" id="intro">
+    <div class="flower" aria-label="A blooming red rose">
+      <div class="bloom">
+        <i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i>
+        <i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="core"></i>
+      </div>
+      <i class="stem"></i><i class="leaf l"></i><i class="leaf r"></i>
+    </div>
+    <div class="introline">Ye tumhare liye ❤️</div>
+    <div class="sub">A LITTLE WISH FROM MY HEART</div>
+    <button id="start">Open your surprise ✨</button>
+  </section>
+
+  <section id="content">
+    <div style="font-size:42px">🌹✨🎆</div>
+    <h1>Happy New Year ❤️</h1>
+    <article class="message">Happy New Year ❤️ meri jaan! 🥹🌹
+
+Pata nahi ab tumse pehle ki tarah baat hogi ya nahi, lekin ek baat aaj bhi dil se kehna chahta hoon… tum meri zindagi ka woh khoobsurat hissa ho jise main kabhi bhula nahi sakta. ❤️
+
+Naya saal shuru ho raha hai, aur meri sabse pehli dua yahi hai ki tum hamesha khush raho, tumhari aankhon mein kabhi aansu na aayein aur tumhare chehre ki muskurahat kabhi kam na ho.
+
+Chahe ab hamari baat ho ya na ho, tumhari khushi aaj bhi mere liye utni hi zaroori hai. Main tumse koi shikayat nahi karunga, bas itna chahta hoon ki jab bhi tum ye message padho, ek baar muskura zaroor dena. 😊
+
+<strong>Happy New Year ❤️</strong>
+Dua hai ye saal tumhare liye dher saari khushiyan lekar aaye. Aur haan… kuch log door hokar bhi dil ke bahut kareeb rehte hain, tum unhi mein se ek ho. 🥺❤️</article>
+    <button id="sound">🔊 Patakhon ki awaaz chalu karo</button>
+  </section>
+</main>
+<script>
+const canvas=document.getElementById('fx'),ctx=canvas.getContext('2d');
+let w,h,stars=[],bursts=[],soundOn=false,audio=null,soundTimer=null;
+function size(){w=canvas.width=innerWidth;h=canvas.height=innerHeight;canvas.style.width=w+'px';canvas.style.height=h+'px'}
+addEventListener('resize',size);size();
+function burst(x=Math.random()*w,y=Math.random()*h*.65){
+ const colors=['#ff3b68','#ffd166','#7df9ff','#ffffff','#b78aff','#70ff9b'];
+ const c=colors[Math.floor(Math.random()*colors.length)],parts=[];
+ for(let i=0;i<65;i++){let a=Math.random()*Math.PI*2,s=1.2+Math.random()*4.4;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*25})}
+ bursts.push({parts,c});
+}
+function loop(){
+ ctx.clearRect(0,0,w,h);
+ if(Math.random()<.045)burst();
+ for(let b=bursts.length-1;b>=0;b--){
+  let alive=false;
+  for(const p of bursts[b].parts){if(p.life>0){alive=true;p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.986;p.life--;
+   ctx.globalAlpha=Math.max(0,p.life/75);ctx.fillStyle=bursts[b].c;ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill();}}
+  if(!alive)bursts.splice(b,1);
+ }
+ ctx.globalAlpha=1;requestAnimationFrame(loop);
+}loop();
+const intro=document.getElementById('intro'),content=document.getElementById('content');
+document.getElementById('start').onclick=()=>{intro.style.display='none';content.style.display='block';for(let i=0;i<7;i++)setTimeout(()=>burst(w*(.12+Math.random()*.76),h*(.12+Math.random()*.45)),i*240)};
+function pop(){burst(w*(.15+Math.random()*.7),h*(.12+Math.random()*.48))}
+function beep(){
+ if(!soundOn||!audio)return;
+ const now=audio.currentTime,osc=audio.createOscillator(),gain=audio.createGain();
+ osc.type='sine';osc.frequency.setValueAtTime(650+Math.random()*700,now);
+ osc.frequency.exponentialRampToValueAtTime(90,now+.22);
+ gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.12,now+.01);gain.gain.exponentialRampToValueAtTime(.0001,now+.28);
+ osc.connect(gain);gain.connect(audio.destination);osc.start(now);osc.stop(now+.3);
+}
+document.getElementById('sound').onclick=()=>{
+ if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audio=new AC()}
+ soundOn=!soundOn;
+ if(audio&&audio.state==='suspended')audio.resume();
+ document.getElementById('sound').textContent=soundOn?'🔇 Patakhon ki awaaz band karo':'🔊 Patakhon ki awaaz chalu karo';
+ if(soundTimer)clearInterval(soundTimer);
+ if(soundOn){beep();soundTimer=setInterval(beep,650)}
+};
+</script>
+</body></html>
